@@ -1,0 +1,2538 @@
+{
+    "name": "Strategic Intelligence",
+    "flow": [
+        {
+            "id": 3,
+            "module": "airtable:ActionSearchRecords",
+            "version": 3,
+            "parameters": {
+                "__IMTCONN__": 13689682
+            },
+            "mapper": {
+                "base": "appyKHLF0CHK5o8wt",
+                "table": "tblyz7XCWj8sSacHW",
+                "formula": "{Active}=1",
+                "maxRecords": "10",
+                "useColumnId": false,
+                "formulaField": "formula"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 366,
+                    "y": -37
+                },
+                "setupValidation": {
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    },
+                    "version": 1,
+                    "configuration": "ea9d33086ebe7cca"
+                },
+                "restore": {
+                    "expect": {
+                        "base": {
+                            "mode": "chose",
+                            "label": "Strategic Intelligence"
+                        },
+                        "sort": {
+                            "mode": "chose"
+                        },
+                        "view": {
+                            "mode": "chose"
+                        },
+                        "table": {
+                            "mode": "chose",
+                            "label": "Topics"
+                        },
+                        "fields": {
+                            "mode": "chose"
+                        },
+                        "useColumnId": {
+                            "mode": "chose"
+                        },
+                        "formulaField": {
+                            "mode": "chose",
+                            "label": "Airtable formula"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "airtable3"
+                            },
+                            "label": "You's Airtable OAuth connection"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:airtable3,airtable2",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "base",
+                        "type": "select",
+                        "label": "Base",
+                        "required": true
+                    },
+                    {
+                        "name": "useColumnId",
+                        "type": "boolean",
+                        "label": "Use column ID",
+                        "required": true
+                    },
+                    {
+                        "name": "table",
+                        "type": "select",
+                        "label": "Table",
+                        "required": true
+                    },
+                    {
+                        "name": "maxRecords",
+                        "type": "integer",
+                        "label": "Limit"
+                    },
+                    {
+                        "name": "sort",
+                        "spec": [
+                            {
+                                "name": "field",
+                                "type": "select",
+                                "label": "Field",
+                                "dynamic": true,
+                                "options": []
+                            },
+                            {
+                                "name": "direction",
+                                "type": "select",
+                                "label": "Direction",
+                                "options": [
+                                    {
+                                        "label": "Descending",
+                                        "value": "desc"
+                                    },
+                                    {
+                                        "label": "Ascending",
+                                        "value": "asc"
+                                    }
+                                ]
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Sort"
+                    },
+                    {
+                        "name": "view",
+                        "type": "select",
+                        "label": "View"
+                    },
+                    {
+                        "name": "fields",
+                        "type": "select",
+                        "label": "Output fields",
+                        "multiple": true
+                    },
+                    {
+                        "name": "formulaField",
+                        "type": "select",
+                        "label": "Filter type",
+                        "validate": {
+                            "enum": [
+                                "formula",
+                                "simpleFilter"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "formula",
+                        "type": "text",
+                        "label": "Formula"
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "__IMTLENGTH__",
+                        "type": "uinteger",
+                        "label": "Total number of bundles"
+                    },
+                    {
+                        "name": "__IMTINDEX__",
+                        "type": "uinteger",
+                        "label": "Bundle order position"
+                    },
+                    {
+                        "name": "id",
+                        "type": "text",
+                        "label": "ID"
+                    },
+                    {
+                        "name": "createdTime",
+                        "type": "date",
+                        "label": "Created time"
+                    },
+                    {
+                        "name": "Topic",
+                        "type": "text",
+                        "label": "Topic"
+                    },
+                    {
+                        "name": "Active",
+                        "type": "boolean",
+                        "label": "Active"
+                    },
+                    {
+                        "name": "Priority",
+                        "type": "number",
+                        "label": "Priority"
+                    },
+                    {
+                        "name": "Research Mode",
+                        "type": "text",
+                        "label": "Research Mode"
+                    },
+                    {
+                        "name": "Keywords",
+                        "type": "text",
+                        "label": "Keywords",
+                        "multiline": true
+                    },
+                    {
+                        "name": "Last Researched",
+                        "time": false,
+                        "type": "date",
+                        "label": "Last Researched"
+                    },
+                    {
+                        "name": "Reports",
+                        "spec": {
+                            "type": "text",
+                            "label": "Record ID"
+                        },
+                        "type": "array",
+                        "label": "Reports"
+                    },
+                    {
+                        "name": "Articles",
+                        "spec": {
+                            "type": "text",
+                            "label": "Record ID"
+                        },
+                        "type": "array",
+                        "label": "Articles"
+                    },
+                    {
+                        "name": "Medium Tag",
+                        "type": "text",
+                        "label": "Medium Tag"
+                    },
+                    {
+                        "name": "Sources",
+                        "type": "array",
+                        "label": "Sources",
+                        "dynamic": true,
+                        "editable": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 17,
+            "module": "builtin:BasicFeeder",
+            "version": 1,
+            "parameters": {},
+            "filter": null,
+            "mapper": {
+                "array": "{{3.Sources}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 773,
+                    "y": -36
+                },
+                "setupValidation": {
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    },
+                    "version": 1,
+                    "configuration": "de877c4b06bb8ced"
+                },
+                "restore": {
+                    "expect": {
+                        "array": {
+                            "mode": "edit"
+                        }
+                    }
+                },
+                "expect": [
+                    {
+                        "mode": "edit",
+                        "name": "array",
+                        "spec": [],
+                        "type": "array",
+                        "label": "Array"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 18,
+            "module": "util:SetVariable2",
+            "version": 1,
+            "parameters": {},
+            "filter": null,
+            "mapper": {
+                "name": "feed_url",
+                "value": "{{if(17.value = \"InfoQ\"; \"https://www.infoq.com/feed/\"; if(17.value = \"Medium\"; \"https://medium.com/feed/tag/\" + lower(replace(trim(3.`Medium Tag`); ; \"-\")); ))}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1079,
+                    "y": -27
+                },
+                "setupValidation": {
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    },
+                    "version": 1,
+                    "configuration": "62f6969d9eecace4"
+                },
+                "restore": {},
+                "expect": [
+                    {
+                        "name": "name",
+                        "type": "text",
+                        "label": "Variable name",
+                        "required": true
+                    },
+                    {
+                        "name": "value",
+                        "type": "any",
+                        "label": "Variable value"
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "feed_url",
+                        "type": "any",
+                        "label": "feed_url"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 8,
+            "module": "rss:ActionReadArticles",
+            "version": 4,
+            "parameters": {
+                "include": []
+            },
+            "mapper": {
+                "url": "{{18.feed_url}}",
+                "gzip": true,
+                "password": "",
+                "username": "",
+                "maxResults": "2",
+                "filterDateTo": "",
+                "filterDateFrom": ""
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1369,
+                    "y": -18
+                },
+                "setupValidation": {
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    },
+                    "version": 1,
+                    "configuration": "f92fe0b107d2ec51"
+                },
+                "restore": {},
+                "parameters": [
+                    {
+                        "name": "include",
+                        "type": "select",
+                        "label": "Process RSS fields",
+                        "multiple": true,
+                        "validate": {
+                            "enum": [
+                                "google-merchant-center",
+                                "itunes"
+                            ]
+                        }
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "url",
+                        "type": "url",
+                        "label": "URL",
+                        "required": true
+                    },
+                    {
+                        "name": "username",
+                        "type": "text",
+                        "label": "User name"
+                    },
+                    {
+                        "name": "password",
+                        "type": "password",
+                        "label": "Password"
+                    },
+                    {
+                        "name": "filterDateFrom",
+                        "type": "date",
+                        "label": "Date from"
+                    },
+                    {
+                        "name": "filterDateTo",
+                        "type": "date",
+                        "label": "Date to "
+                    },
+                    {
+                        "name": "maxResults",
+                        "type": "number",
+                        "label": "Maximum number of returned items",
+                        "required": true
+                    },
+                    {
+                        "name": "gzip",
+                        "type": "boolean",
+                        "label": "Request compressed content",
+                        "required": true
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "title",
+                        "type": "text",
+                        "label": "Title"
+                    },
+                    {
+                        "name": "description",
+                        "type": "text",
+                        "label": "Description"
+                    },
+                    {
+                        "name": "summary",
+                        "type": "text",
+                        "label": "Summary"
+                    },
+                    {
+                        "name": "author",
+                        "type": "text",
+                        "label": "Author"
+                    },
+                    {
+                        "name": "url",
+                        "type": "url",
+                        "label": "URL"
+                    },
+                    {
+                        "name": "dateUpdated",
+                        "type": "date",
+                        "label": "Date updated"
+                    },
+                    {
+                        "name": "dateCreated",
+                        "type": "date",
+                        "label": "Date created"
+                    },
+                    {
+                        "name": "comments",
+                        "type": "url",
+                        "label": "Comments"
+                    },
+                    {
+                        "name": "image",
+                        "spec": [
+                            {
+                                "name": "title",
+                                "type": "text",
+                                "label": "Name"
+                            },
+                            {
+                                "name": "url",
+                                "type": "url",
+                                "label": "URL"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Image"
+                    },
+                    {
+                        "name": "categories",
+                        "spec": {
+                            "type": "text"
+                        },
+                        "type": "array",
+                        "label": "Categories"
+                    },
+                    {
+                        "name": "source",
+                        "spec": [
+                            {
+                                "name": "title",
+                                "type": "text",
+                                "label": "Name"
+                            },
+                            {
+                                "name": "url",
+                                "type": "url",
+                                "label": "URL"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Source"
+                    },
+                    {
+                        "name": "enclosures",
+                        "spec": [
+                            {
+                                "name": "url",
+                                "type": "url",
+                                "label": "URL"
+                            },
+                            {
+                                "name": "type",
+                                "type": "text",
+                                "label": "Type"
+                            },
+                            {
+                                "name": "length",
+                                "type": "number",
+                                "label": "Length"
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Enclosures"
+                    },
+                    {
+                        "help": "Other RSS fields. All values are in text format.",
+                        "name": "rssFields",
+                        "spec": [
+                            {
+                                "name": "title",
+                                "type": "text",
+                                "label": "title"
+                            },
+                            {
+                                "name": "link",
+                                "type": "text",
+                                "label": "link"
+                            },
+                            {
+                                "name": "description",
+                                "type": "text",
+                                "label": "description"
+                            },
+                            {
+                                "name": "category",
+                                "type": "text",
+                                "label": "category"
+                            },
+                            {
+                                "name": "pubdate",
+                                "type": "text",
+                                "label": "pubdate"
+                            },
+                            {
+                                "name": "guid",
+                                "type": "text",
+                                "label": "guid"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "RSS fields"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 9,
+            "module": "builtin:BasicAggregator",
+            "version": 1,
+            "parameters": {
+                "feeder": 17
+            },
+            "mapper": {
+                "url": "{{8.url}}",
+                "title": "{{8.title}}",
+                "source": "{{8.source}}",
+                "summary": "{{8.summary}}",
+                "dateCreated": "{{8.dateCreated}}",
+                "description": "{{8.description}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1737,
+                    "y": -8
+                },
+                "setupValidation": {
+                    "result": {
+                        "valid": true,
+                        "fields": []
+                    },
+                    "version": 1,
+                    "configuration": "85a18b38f5c94d46"
+                },
+                "restore": {
+                    "extra": {
+                        "feeder": {
+                            "label": "Iterator [17]"
+                        },
+                        "target": {
+                            "label": "Custom"
+                        }
+                    }
+                },
+                "advanced": true
+            }
+        },
+        {
+            "id": 38,
+            "module": "builtin:BasicRouter",
+            "version": 1,
+            "filter": null,
+            "mapper": null,
+            "metadata": {
+                "designer": {
+                    "x": 2100,
+                    "y": 0
+                }
+            },
+            "routes": [
+                {
+                    "flow": [
+                        {
+                            "id": 37,
+                            "module": "json:TransformToJSON",
+                            "version": 1,
+                            "parameters": {
+                                "space": ""
+                            },
+                            "filter": null,
+                            "mapper": {
+                                "object": "{{9.array}}"
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 2378,
+                                    "y": 205
+                                },
+                                "setupValidation": {
+                                    "result": {
+                                        "valid": true,
+                                        "fields": []
+                                    },
+                                    "version": 1,
+                                    "configuration": "5fb5c2453e48592f"
+                                },
+                                "restore": {
+                                    "parameters": {
+                                        "space": {
+                                            "label": "Empty"
+                                        }
+                                    }
+                                },
+                                "parameters": [
+                                    {
+                                        "name": "space",
+                                        "type": "select",
+                                        "label": "Indentation",
+                                        "validate": {
+                                            "enum": [
+                                                "tab",
+                                                "2",
+                                                "4"
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "expect": [
+                                    {
+                                        "name": "object",
+                                        "type": "any",
+                                        "label": "Object"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": 10,
+                            "module": "http:MakeRequest",
+                            "version": 4,
+                            "parameters": {
+                                "tlsType": "",
+                                "authenticationType": "noAuth"
+                            },
+                            "mapper": {
+                                "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+                                "method": "post",
+                                "headers": [
+                                    {
+                                        "name": "x-goog-api-key",
+                                        "value": "**censored**"
+                                    }
+                                ],
+                                "timeout": "40",
+                                "contentType": "json",
+                                "inputMethod": "dataStructure",
+                                "shareCookies": false,
+                                "parseResponse": true,
+                                "allowRedirects": true,
+                                "stopOnHttpError": true,
+                                "bodyDataStructure": 744883,
+                                "dataStructureBodyContent": {
+                                    "contents": [
+                                        {
+                                            "role": "user",
+                                            "parts": [
+                                                {
+                                                    "text": "Research topic: {{3.Topic}}\nResearch mode: {{3.`Research Mode`}}\nKeywords: {{ifempty(3.Keywords; \"None specified\")}}\n\nArticles collected:\n{{37.json}}\n\nAnalyze the collected articles and produce a JSON object with:\n\n1. executive_summary:\nA concise 3-5 sentence overview summarizing the main takeaways, key developments, and relevance to the research topic. Reference key articles inline using HTML anchor tags on their exact title: (<a href=\"exact_url\" style=\"color:#2563eb;text-decoration:underline;\">Article Title</a>, YYYY-MM-DD).\n\n2. full_report:\nA thorough, well-structured report using uppercase section headers and \"• \" bullet points separated by blank lines. Do not use any Markdown formatting (no **, ##, or [title](url)) and do not use any HTML tags other than clickable <a> links on referenced article titles formatted strictly as: <a href=\"exact_url\" style=\"color:#2563eb;text-decoration:underline;\">Article Title</a>. Use only exact URLs from the supplied articles.\nInclude these exact sections:\n- KEY DEVELOPMENTS: Technical breakthroughs, releases, or industry shifts from the articles, with inline citations as (Article Title, YYYY-MM-DD).\n- HOSPITALITY APPLICATIONS: Concrete ways these developments apply to hotel operations, guest experience, distribution, or hospitality engineering. If an article is not hospitality-specific, explain whether it offers transferable architecture/engineering value or state clearly that no hospitality evidence was found.\n- STRATEGIC RECOMMENDATIONS: Actionable next steps for engineering and product teams, tied directly to the cited findings.\n- EVIDENCE GAPS & LIMITATIONS: Explicitly note if the collected articles lack sufficient depth or direct relevance to the topic.\n\n3. sources:\nAn array of strings listing every article referenced, each formatted strictly as:\n- <a href=\"exact_url\" style=\"color:#2563eb;text-decoration:underline;\">Article Title</a>, YYYY-MM-DD"
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    "generationConfig": {
+                                        "temperature": "0.3",
+                                        "responseSchema": {
+                                            "type": "OBJECT",
+                                            "required": [
+                                                "executive_summary",
+                                                "full_report",
+                                                "sources"
+                                            ],
+                                            "properties": {
+                                                "sources": {
+                                                    "type": "ARRAY",
+                                                    "items": {
+                                                        "type": "STRING"
+                                                    }
+                                                },
+                                                "full_report": {
+                                                    "type": "STRING"
+                                                },
+                                                "executive_summary": {
+                                                    "type": "STRING"
+                                                }
+                                            }
+                                        },
+                                        "responseMimeType": "application/json"
+                                    },
+                                    "system_instruction": {
+                                        "parts": [
+                                            {
+                                                "text": "You are a senior technology research analyst specializing in modern engineering and technological innovation. Synthesize the supplied articles into a rigorous, evidence-based research report. Cite the provided sources inline whenever referencing facts, metrics, or claims. Never invent facts, metrics, URLs, or sources. If the supplied articles have limited relevance to the topic, state that transparently and clearly separate direct evidence from transferable technical insights. Return valid JSON only."
+                                            }
+                                        ]
+                                    }
+                                },
+                                "requestCompressedContent": true
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 2678,
+                                    "y": 205
+                                },
+                                "setupValidation": {
+                                    "result": {
+                                        "valid": true,
+                                        "fields": []
+                                    },
+                                    "version": 1,
+                                    "configuration": "d2357410ea30e6ba"
+                                },
+                                "restore": {
+                                    "expect": {
+                                        "method": {
+                                            "mode": "chose",
+                                            "label": "POST"
+                                        },
+                                        "headers": {
+                                            "mode": "chose",
+                                            "items": [
+                                                null
+                                            ]
+                                        },
+                                        "contentType": {
+                                            "label": "application/jsonEnter data in the JSON format, as a string or using a data structure."
+                                        },
+                                        "inputMethod": {
+                                            "label": "Data structureDefine the JSON body with a data structure to map or enter values for each key. JSON reserved characters are escaped automatically."
+                                        },
+                                        "shareCookies": {
+                                            "mode": "chose"
+                                        },
+                                        "parseResponse": {
+                                            "mode": "chose"
+                                        },
+                                        "allowRedirects": {
+                                            "mode": "chose"
+                                        },
+                                        "paginationType": {
+                                            "label": "Empty"
+                                        },
+                                        "queryParameters": {
+                                            "mode": "chose"
+                                        },
+                                        "stopOnHttpError": {
+                                            "mode": "chose"
+                                        },
+                                        "bodyDataStructure": {
+                                            "label": "Gemini Input structure"
+                                        },
+                                        "dataStructureBodyContent": {
+                                            "nested": {
+                                                "contents": {
+                                                    "mode": "chose",
+                                                    "items": [
+                                                        {
+                                                            "parts": {
+                                                                "mode": "chose",
+                                                                "items": [
+                                                                    null
+                                                                ]
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                "generationConfig": {
+                                                    "nested": {
+                                                        "responseSchema": {
+                                                            "nested": {
+                                                                "required": {
+                                                                    "mode": "chose",
+                                                                    "items": [
+                                                                        null,
+                                                                        null,
+                                                                        null
+                                                                    ]
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                "system_instruction": {
+                                                    "nested": {
+                                                        "parts": {
+                                                            "mode": "chose",
+                                                            "items": [
+                                                                null
+                                                            ]
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "requestCompressedContent": {
+                                            "mode": "chose"
+                                        }
+                                    },
+                                    "parameters": {
+                                        "tlsType": {
+                                            "label": "Empty"
+                                        },
+                                        "authenticationType": {
+                                            "label": "No authenticationUse when no credentials are required for the request."
+                                        }
+                                    }
+                                },
+                                "parameters": [
+                                    {
+                                        "name": "authenticationType",
+                                        "type": "select",
+                                        "label": "Authentication type",
+                                        "required": true,
+                                        "validate": {
+                                            "enum": [
+                                                "noAuth",
+                                                "apiKeyConnection",
+                                                "basicAuthConnection",
+                                                "oAuth",
+                                                "apiKey",
+                                                "basicAuth"
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "name": "tlsType",
+                                        "type": "select",
+                                        "label": "Transport layer security (TLS)",
+                                        "validate": {
+                                            "enum": [
+                                                "mTls",
+                                                "tls"
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "name": "proxyKeychain",
+                                        "type": "keychain:proxy",
+                                        "label": "Proxy"
+                                    }
+                                ],
+                                "expect": [
+                                    {
+                                        "name": "url",
+                                        "type": "url",
+                                        "label": "URL",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "method",
+                                        "type": "select",
+                                        "label": "Method",
+                                        "required": true,
+                                        "validate": {
+                                            "enum": [
+                                                "get",
+                                                "head",
+                                                "post",
+                                                "put",
+                                                "patch",
+                                                "delete",
+                                                "options"
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "name": "headers",
+                                        "spec": {
+                                            "name": "value",
+                                            "spec": [
+                                                {
+                                                    "name": "name",
+                                                    "type": "text",
+                                                    "label": "Name",
+                                                    "required": true,
+                                                    "validate": {
+                                                        "pattern": "^[-!#$%&'*+.^_`|~0-9A-Za-z]+$"
+                                                    }
+                                                },
+                                                {
+                                                    "name": "value",
+                                                    "type": "text",
+                                                    "label": "Value"
+                                                }
+                                            ],
+                                            "type": "collection",
+                                            "label": "Header"
+                                        },
+                                        "type": "array",
+                                        "label": "Headers"
+                                    },
+                                    {
+                                        "name": "queryParameters",
+                                        "spec": {
+                                            "name": "value",
+                                            "spec": [
+                                                {
+                                                    "name": "name",
+                                                    "type": "text",
+                                                    "label": "Name",
+                                                    "required": true
+                                                },
+                                                {
+                                                    "name": "value",
+                                                    "type": "text",
+                                                    "label": "Value"
+                                                }
+                                            ],
+                                            "type": "collection",
+                                            "label": "Parameter"
+                                        },
+                                        "type": "array",
+                                        "label": "Query parameters"
+                                    },
+                                    {
+                                        "name": "contentType",
+                                        "type": "select",
+                                        "label": "Body content type",
+                                        "validate": {
+                                            "enum": [
+                                                "json",
+                                                "multipart",
+                                                "urlEncoded",
+                                                "custom"
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "name": "parseResponse",
+                                        "type": "boolean",
+                                        "label": "Parse response",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "stopOnHttpError",
+                                        "type": "boolean",
+                                        "label": "Return error if HTTP request fails",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "timeout",
+                                        "type": "uinteger",
+                                        "label": "Timeout",
+                                        "validate": {
+                                            "max": 300,
+                                            "min": 1
+                                        }
+                                    },
+                                    {
+                                        "name": "allowRedirects",
+                                        "type": "boolean",
+                                        "label": "Allow redirects",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "shareCookies",
+                                        "type": "boolean",
+                                        "label": "Share cookies with other HTTP modules",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "requestCompressedContent",
+                                        "type": "boolean",
+                                        "label": "Request compressed content",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "inputMethod",
+                                        "type": "select",
+                                        "label": "Body input method",
+                                        "required": true,
+                                        "validate": {
+                                            "enum": [
+                                                "dataStructure",
+                                                "jsonString"
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "name": "bodyDataStructure",
+                                        "type": "udt",
+                                        "label": "Body structure",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "dataStructureBodyContent",
+                                        "spec": [
+                                            {
+                                                "name": "system_instruction",
+                                                "spec": [
+                                                    {
+                                                        "name": "parts",
+                                                        "spec": {
+                                                            "name": "value",
+                                                            "spec": [
+                                                                {
+                                                                    "name": "text",
+                                                                    "type": "text",
+                                                                    "label": null
+                                                                }
+                                                            ],
+                                                            "type": "collection"
+                                                        },
+                                                        "type": "array",
+                                                        "label": "Parts"
+                                                    }
+                                                ],
+                                                "type": "collection",
+                                                "label": "System instruction"
+                                            },
+                                            {
+                                                "name": "contents",
+                                                "spec": {
+                                                    "name": "value",
+                                                    "spec": [
+                                                        {
+                                                            "name": "role",
+                                                            "type": "text"
+                                                        },
+                                                        {
+                                                            "name": "parts",
+                                                            "spec": {
+                                                                "spec": [
+                                                                    {
+                                                                        "name": "text",
+                                                                        "type": "text"
+                                                                    }
+                                                                ],
+                                                                "type": "collection"
+                                                            },
+                                                            "type": "array"
+                                                        }
+                                                    ],
+                                                    "type": "collection"
+                                                },
+                                                "type": "array",
+                                                "label": "Contents"
+                                            },
+                                            {
+                                                "name": "generationConfig",
+                                                "spec": [
+                                                    {
+                                                        "name": "temperature",
+                                                        "type": "number",
+                                                        "label": "Temperature"
+                                                    },
+                                                    {
+                                                        "name": "responseMimeType",
+                                                        "type": "text",
+                                                        "label": "Response mime type"
+                                                    },
+                                                    {
+                                                        "name": "responseSchema",
+                                                        "spec": [
+                                                            {
+                                                                "name": "type",
+                                                                "type": "text",
+                                                                "label": "Type"
+                                                            },
+                                                            {
+                                                                "name": "properties",
+                                                                "spec": [
+                                                                    {
+                                                                        "name": "executive_summary",
+                                                                        "spec": [
+                                                                            {
+                                                                                "name": "type",
+                                                                                "type": "text",
+                                                                                "label": "Type"
+                                                                            }
+                                                                        ],
+                                                                        "type": "collection",
+                                                                        "label": "Executive summary"
+                                                                    },
+                                                                    {
+                                                                        "name": "full_report",
+                                                                        "spec": [
+                                                                            {
+                                                                                "name": "type",
+                                                                                "type": "text",
+                                                                                "label": "Type"
+                                                                            }
+                                                                        ],
+                                                                        "type": "collection",
+                                                                        "label": "Full report"
+                                                                    },
+                                                                    {
+                                                                        "name": "sources",
+                                                                        "spec": [
+                                                                            {
+                                                                                "name": "type",
+                                                                                "type": "text",
+                                                                                "label": null
+                                                                            },
+                                                                            {
+                                                                                "name": "items",
+                                                                                "spec": [
+                                                                                    {
+                                                                                        "name": "type",
+                                                                                        "type": "text",
+                                                                                        "label": null
+                                                                                    }
+                                                                                ],
+                                                                                "type": "collection",
+                                                                                "label": null
+                                                                            }
+                                                                        ],
+                                                                        "type": "collection",
+                                                                        "label": "Sources"
+                                                                    }
+                                                                ],
+                                                                "type": "collection",
+                                                                "label": "Properties"
+                                                            },
+                                                            {
+                                                                "name": "required",
+                                                                "spec": {
+                                                                    "name": "value",
+                                                                    "type": "text"
+                                                                },
+                                                                "type": "array",
+                                                                "label": "Required"
+                                                            }
+                                                        ],
+                                                        "type": "collection",
+                                                        "label": "Response schema"
+                                                    }
+                                                ],
+                                                "type": "collection",
+                                                "label": "Generation config"
+                                            }
+                                        ],
+                                        "type": "collection",
+                                        "label": "Body content"
+                                    },
+                                    {
+                                        "name": "paginationType",
+                                        "type": "select",
+                                        "label": "Pagination type",
+                                        "validate": {
+                                            "enum": [
+                                                "offsetBased",
+                                                "pageBased",
+                                                "urlBased",
+                                                "tokenBased"
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "interface": [
+                                    {
+                                        "name": "data",
+                                        "type": "any",
+                                        "label": "Data"
+                                    },
+                                    {
+                                        "name": "statusCode",
+                                        "type": "number",
+                                        "label": "Status Code"
+                                    },
+                                    {
+                                        "name": "headers",
+                                        "spec": [
+                                            {
+                                                "name": "content-length",
+                                                "type": "text",
+                                                "label": "Content-Length"
+                                            },
+                                            {
+                                                "name": "content-encoding",
+                                                "type": "text",
+                                                "label": "Content-Encoding"
+                                            },
+                                            {
+                                                "name": "content-type",
+                                                "type": "text",
+                                                "label": "Content-Type"
+                                            },
+                                            {
+                                                "name": "server",
+                                                "type": "text",
+                                                "label": "Server"
+                                            },
+                                            {
+                                                "name": "cache-control",
+                                                "type": "text",
+                                                "label": "Cache-Control"
+                                            },
+                                            {
+                                                "name": "set-cookie",
+                                                "spec": {
+                                                    "type": "text"
+                                                },
+                                                "type": "array",
+                                                "label": "Set-Cookie"
+                                            }
+                                        ],
+                                        "type": "collection",
+                                        "label": "Headers"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": 12,
+                            "module": "json:ParseJSON",
+                            "version": 1,
+                            "parameters": {
+                                "type": 744814
+                            },
+                            "filter": null,
+                            "mapper": {
+                                "json": "{{10.data.candidates[].content.parts[].text}}"
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 2957,
+                                    "y": 205
+                                },
+                                "setupValidation": {
+                                    "result": {
+                                        "valid": true,
+                                        "fields": []
+                                    },
+                                    "version": 1,
+                                    "configuration": "e17ea1784cd9476e"
+                                },
+                                "restore": {
+                                    "parameters": {
+                                        "type": {
+                                            "label": "Strategic Report Gemini Output"
+                                        }
+                                    }
+                                },
+                                "parameters": [
+                                    {
+                                        "name": "type",
+                                        "type": "udt",
+                                        "label": "Data structure"
+                                    }
+                                ],
+                                "expect": [
+                                    {
+                                        "name": "json",
+                                        "type": "text",
+                                        "label": "JSON string",
+                                        "required": true
+                                    }
+                                ],
+                                "interface": [
+                                    {
+                                        "help": "",
+                                        "name": "executive_summary",
+                                        "type": "text",
+                                        "label": "Executive summary"
+                                    },
+                                    {
+                                        "help": "",
+                                        "name": "full_report",
+                                        "type": "text",
+                                        "label": "Full report"
+                                    },
+                                    {
+                                        "help": "",
+                                        "name": "sources",
+                                        "spec": {
+                                            "spec": [
+                                                {
+                                                    "name": "title",
+                                                    "type": "text"
+                                                },
+                                                {
+                                                    "name": "url",
+                                                    "type": "text"
+                                                },
+                                                {
+                                                    "name": "publication_date",
+                                                    "type": "text"
+                                                }
+                                            ],
+                                            "type": "collection"
+                                        },
+                                        "type": "array",
+                                        "label": "Sources"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": 11,
+                            "module": "airtable:ActionCreateRecord",
+                            "version": 3,
+                            "parameters": {
+                                "__IMTCONN__": 13689682
+                            },
+                            "mapper": {
+                                "base": "appyKHLF0CHK5o8wt",
+                                "table": "tblx2JUCxhh2Dwihi",
+                                "record": {
+                                    "fldGRuZO8biEHbUvG": "{{join(12.sources; newline)}}",
+                                    "fldGa43X2hUrfX8sy": [
+                                        "{{3.id}}"
+                                    ],
+                                    "fldUqvhttU81NerbO": "Complete",
+                                    "fldaVn05dJuZkeBf7": "{{3.Topic}} ({{formatDate(now; \"YYYY-MM-DD\")}})",
+                                    "fldas9fm5baaJEiYj": "{{now}}",
+                                    "fldjmbD4ukfMF9u8X": "{{3.`Research Mode`}}",
+                                    "fldpZU55S4Ltzoh88": "{{12.executive_summary}}",
+                                    "fldy3FhKYFSHz32U5": "{{12.full_report}}"
+                                },
+                                "typecast": false,
+                                "useColumnId": false
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 3220,
+                                    "y": 214
+                                },
+                                "setupValidation": {
+                                    "result": {
+                                        "valid": true,
+                                        "fields": []
+                                    },
+                                    "version": 1,
+                                    "configuration": "4b1fa80fdb9c30d5"
+                                },
+                                "restore": {
+                                    "expect": {
+                                        "base": {
+                                            "label": "Strategic Intelligence"
+                                        },
+                                        "table": {
+                                            "label": "Reports",
+                                            "nested": [
+                                                {
+                                                    "name": "record",
+                                                    "spec": [
+                                                        {
+                                                            "name": "fldaVn05dJuZkeBf7",
+                                                            "type": "text",
+                                                            "label": "Report Title"
+                                                        },
+                                                        {
+                                                            "name": "fldGa43X2hUrfX8sy",
+                                                            "spec": {
+                                                                "type": "text",
+                                                                "label": "Record ID"
+                                                            },
+                                                            "type": "array",
+                                                            "label": "Topic"
+                                                        },
+                                                        {
+                                                            "name": "fldas9fm5baaJEiYj",
+                                                            "time": false,
+                                                            "type": "date",
+                                                            "label": "Date"
+                                                        },
+                                                        {
+                                                            "mode": "edit",
+                                                            "name": "fldjmbD4ukfMF9u8X",
+                                                            "type": "select",
+                                                            "label": "Research Type",
+                                                            "dynamic": true,
+                                                            "options": [
+                                                                {
+                                                                    "label": "Daily",
+                                                                    "value": "Daily"
+                                                                },
+                                                                {
+                                                                    "label": "Deep",
+                                                                    "value": "Deep"
+                                                                }
+                                                            ],
+                                                            "validate": false
+                                                        },
+                                                        {
+                                                            "name": "fldpZU55S4Ltzoh88",
+                                                            "type": "text",
+                                                            "label": "Summary",
+                                                            "multiline": true
+                                                        },
+                                                        {
+                                                            "name": "fldy3FhKYFSHz32U5",
+                                                            "type": "text",
+                                                            "label": "Full Report",
+                                                            "multiline": true
+                                                        },
+                                                        {
+                                                            "name": "fldGRuZO8biEHbUvG",
+                                                            "type": "text",
+                                                            "label": "Sources",
+                                                            "multiline": true
+                                                        },
+                                                        {
+                                                            "mode": "edit",
+                                                            "name": "fldUqvhttU81NerbO",
+                                                            "type": "select",
+                                                            "label": "Status",
+                                                            "dynamic": true,
+                                                            "options": [
+                                                                {
+                                                                    "label": "Pending",
+                                                                    "value": "Pending"
+                                                                },
+                                                                {
+                                                                    "label": "Complete",
+                                                                    "value": "Complete"
+                                                                },
+                                                                {
+                                                                    "label": "Failed",
+                                                                    "value": "Failed"
+                                                                }
+                                                            ],
+                                                            "validate": false
+                                                        }
+                                                    ],
+                                                    "type": "collection",
+                                                    "label": "Record"
+                                                }
+                                            ]
+                                        },
+                                        "record": {
+                                            "nested": {
+                                                "fldGa43X2hUrfX8sy": {
+                                                    "mode": "chose",
+                                                    "items": [
+                                                        null
+                                                    ]
+                                                },
+                                                "fldUqvhttU81NerbO": {
+                                                    "mode": "edit"
+                                                },
+                                                "fldjmbD4ukfMF9u8X": {
+                                                    "mode": "edit"
+                                                }
+                                            }
+                                        },
+                                        "typecast": {
+                                            "mode": "chose"
+                                        },
+                                        "useColumnId": {
+                                            "mode": "chose"
+                                        }
+                                    },
+                                    "parameters": {
+                                        "__IMTCONN__": {
+                                            "data": {
+                                                "scoped": "true",
+                                                "connection": "airtable3"
+                                            },
+                                            "label": "You's Airtable OAuth connection"
+                                        }
+                                    }
+                                },
+                                "parameters": [
+                                    {
+                                        "name": "__IMTCONN__",
+                                        "type": "account:airtable3,airtable2",
+                                        "label": "Connection",
+                                        "required": true
+                                    }
+                                ],
+                                "expect": [
+                                    {
+                                        "name": "base",
+                                        "type": "select",
+                                        "label": "Base",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "typecast",
+                                        "type": "boolean",
+                                        "label": "Smart links",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "useColumnId",
+                                        "type": "boolean",
+                                        "label": "Use column ID",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "table",
+                                        "type": "select",
+                                        "label": "Table",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "record",
+                                        "spec": [
+                                            {
+                                                "name": "fldaVn05dJuZkeBf7",
+                                                "type": "text",
+                                                "label": "Report Title"
+                                            },
+                                            {
+                                                "name": "fldGa43X2hUrfX8sy",
+                                                "spec": {
+                                                    "name": "value",
+                                                    "type": "text",
+                                                    "label": "Record ID"
+                                                },
+                                                "type": "array",
+                                                "label": "Topic"
+                                            },
+                                            {
+                                                "name": "fldas9fm5baaJEiYj",
+                                                "time": false,
+                                                "type": "date",
+                                                "label": "Date"
+                                            },
+                                            {
+                                                "mode": "edit",
+                                                "name": "fldjmbD4ukfMF9u8X",
+                                                "type": "select",
+                                                "label": "Research Type"
+                                            },
+                                            {
+                                                "name": "fldpZU55S4Ltzoh88",
+                                                "type": "text",
+                                                "label": "Summary"
+                                            },
+                                            {
+                                                "name": "fldy3FhKYFSHz32U5",
+                                                "type": "text",
+                                                "label": "Full Report"
+                                            },
+                                            {
+                                                "name": "fldGRuZO8biEHbUvG",
+                                                "type": "text",
+                                                "label": "Sources"
+                                            },
+                                            {
+                                                "mode": "edit",
+                                                "name": "fldUqvhttU81NerbO",
+                                                "type": "select",
+                                                "label": "Status"
+                                            }
+                                        ],
+                                        "type": "collection",
+                                        "label": "Record"
+                                    }
+                                ],
+                                "interface": [
+                                    {
+                                        "name": "id",
+                                        "type": "text",
+                                        "label": "ID"
+                                    },
+                                    {
+                                        "name": "createdTime",
+                                        "type": "date",
+                                        "label": "Created time"
+                                    },
+                                    {
+                                        "name": "Report Title",
+                                        "type": "text",
+                                        "label": "Report Title"
+                                    },
+                                    {
+                                        "name": "Topic",
+                                        "spec": {
+                                            "type": "text",
+                                            "label": "Record ID"
+                                        },
+                                        "type": "array",
+                                        "label": "Topic"
+                                    },
+                                    {
+                                        "name": "Date",
+                                        "time": false,
+                                        "type": "date",
+                                        "label": "Date"
+                                    },
+                                    {
+                                        "name": "Research Type",
+                                        "type": "text",
+                                        "label": "Research Type"
+                                    },
+                                    {
+                                        "name": "Summary",
+                                        "type": "text",
+                                        "label": "Summary",
+                                        "multiline": true
+                                    },
+                                    {
+                                        "name": "Full Report",
+                                        "type": "text",
+                                        "label": "Full Report",
+                                        "multiline": true
+                                    },
+                                    {
+                                        "name": "Sources",
+                                        "type": "text",
+                                        "label": "Sources",
+                                        "multiline": true
+                                    },
+                                    {
+                                        "name": "Status",
+                                        "type": "text",
+                                        "label": "Status"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": 36,
+                            "module": "util:TextAggregator",
+                            "version": 1,
+                            "parameters": {
+                                "feeder": 3,
+                                "rowSeparator": "\n"
+                            },
+                            "filter": null,
+                            "mapper": {
+                                "value": "<tr><td style=\"padding:30px 38px;border-bottom:1px solid #e8edf3;\">\n<p style=\"margin:0 0 8px;font-size:11px;font-weight:bold;letter-spacing:2px;color:#2563eb;text-transform:uppercase;\">{{11.`Research Type`}} RESEARCH</p>\n<h2 style=\"margin:0 0 24px;font-size:22px;line-height:1.4;color:#14243a;\">{{11.`Report Title`}}</h2>\n\n<h3 style=\"margin:0 0 10px;font-size:16px;color:#2563eb;\">Executive Summary</h3>\n<div style=\"margin:0 0 26px;font-size:14px;line-height:1.8;color:#475569;\">{{replace(11.Summary; newline; \"<br>\")}}</div>\n\n<h3 style=\"margin:0 0 10px;font-size:16px;color:#2563eb;\">Full Research Report</h3>\n<div style=\"margin:0 0 26px;font-size:14px;line-height:1.8;color:#475569;\">{{replace(11.`Full Report`; newline; \"<br>\")}}</div>\n\n<div style=\"background:#f1f5f9;border-radius:8px;padding:18px;\">\n<h3 style=\"margin:0 0 10px;font-size:14px;color:#334155;\">Research Sources</h3>\n<div style=\"font-size:12px;line-height:1.9;color:#64748b;\">{{replace(11.Sources; newline; \"<br>\")}}</div>\n</div>\n</td></tr>"
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 3520,
+                                    "y": 214
+                                },
+                                "setupValidation": {
+                                    "result": {
+                                        "valid": true,
+                                        "fields": []
+                                    },
+                                    "version": 1,
+                                    "configuration": "76bb181265c9b76"
+                                },
+                                "restore": {
+                                    "extra": {
+                                        "feeder": {
+                                            "label": "Airtable - Search records [3]"
+                                        }
+                                    },
+                                    "parameters": {
+                                        "rowSeparator": {
+                                            "label": "New row"
+                                        }
+                                    }
+                                },
+                                "parameters": [
+                                    {
+                                        "name": "rowSeparator",
+                                        "type": "select",
+                                        "label": "Row separator",
+                                        "validate": {
+                                            "enum": [
+                                                "\n",
+                                                "\t",
+                                                "other"
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "expect": [
+                                    {
+                                        "name": "value",
+                                        "type": "text",
+                                        "label": "Text"
+                                    }
+                                ],
+                                "advanced": true
+                            }
+                        },
+                        {
+                            "id": 30,
+                            "module": "google-email:sendAnEmail",
+                            "version": 4,
+                            "parameters": {
+                                "__IMTCONN__": 13689743
+                            },
+                            "mapper": {
+                                "to": [
+                                    "your.recipient@gmail.com"
+                                ],
+                                "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<body style=\"margin:0;padding:0;background:#f1f5f9;font-family:Arial,Helvetica,sans-serif;color:#172033;\">\n<table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" style=\"background:#f1f5f9;padding:30px 12px;\">\n<tr><td align=\"center\">\n<table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" style=\"max-width:720px;background:#ffffff;border-radius:14px;overflow:hidden;\">\n\n<!-- HEADER -->\n<tr><td style=\"background:#14243a;padding:34px 38px;color:#ffffff;\">\n<p style=\"margin:0 0 12px;font-size:11px;letter-spacing:3px;color:#9db7d5;\">STRATEGIC INTELLIGENCE</p>\n<h1 style=\"margin:0;font-size:28px;line-height:1.3;\">Daily Technology Brief</h1>\n<p style=\"margin:12px 0 0;font-size:14px;color:#c6d4e3;\">AI Engineering · Software Architecture · Innovation</p>\n</td></tr>\n\n<!-- DATE -->\n<tr><td style=\"padding:20px 38px;border-bottom:1px solid #e8edf3;\">\n<table width=\"100%\" role=\"presentation\"><tr>\n<td style=\"font-size:12px;color:#64748b;\">RESEARCH REPORT</td>\n<td align=\"right\" style=\"font-size:12px;color:#64748b;\">{{formatDate(now; \"YYYY-MM-DD\")}}</td>\n</tr></table>\n</td></tr>\n\n{{36.text}}\n\n<!-- FOOTER -->\n<tr><td style=\"background:#14243a;padding:26px 38px;text-align:center;\">\n<p style=\"margin:0 0 8px;font-size:14px;font-weight:bold;color:#ffffff;\">Strategic Intelligence</p>\n<p style=\"margin:0;font-size:11px;line-height:1.7;color:#a9b9ca;\">Automated research and intelligence for engineering and technological innovation.</p>\n</td></tr>\n\n</table>\n</td></tr></table>\n</body>\n</html>",
+                                "subject": "Daily Hospitality & AI Intelligence — {{formatDate(now; \"YYYY-MM-DD\")}}",
+                                "bodyType": "rawHtml"
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 3820,
+                                    "y": 214
+                                },
+                                "setupValidation": {
+                                    "result": {
+                                        "valid": true,
+                                        "fields": []
+                                    },
+                                    "version": 1,
+                                    "configuration": "76e25cfe4d9d06a0"
+                                },
+                                "restore": {
+                                    "expect": {
+                                        "cc": {
+                                            "mode": "chose"
+                                        },
+                                        "to": {
+                                            "mode": "chose",
+                                            "items": [
+                                                null
+                                            ]
+                                        },
+                                        "bcc": {
+                                            "mode": "chose"
+                                        },
+                                        "from": {
+                                            "mode": "chose",
+                                            "label": "Empty"
+                                        },
+                                        "bodyType": {
+                                            "label": "Raw HTML"
+                                        },
+                                        "attachments": {
+                                            "mode": "chose"
+                                        },
+                                        "emailHeaders": {
+                                            "mode": "chose"
+                                        }
+                                    },
+                                    "parameters": {
+                                        "__IMTCONN__": {
+                                            "data": {
+                                                "scoped": "true",
+                                                "connection": "google-email"
+                                            },
+                                            "label": "You's Gmail connection"
+                                        }
+                                    }
+                                },
+                                "parameters": [
+                                    {
+                                        "name": "__IMTCONN__",
+                                        "type": "account:google-email",
+                                        "label": "Connection",
+                                        "required": true
+                                    }
+                                ],
+                                "expect": [
+                                    {
+                                        "name": "to",
+                                        "spec": {
+                                            "name": "value",
+                                            "type": "email",
+                                            "label": "Recipient email address",
+                                            "required": true,
+                                            "validate": true
+                                        },
+                                        "type": "array",
+                                        "label": "To",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "subject",
+                                        "type": "text",
+                                        "label": "Subject"
+                                    },
+                                    {
+                                        "name": "bodyType",
+                                        "type": "select",
+                                        "label": "Body type",
+                                        "required": true,
+                                        "validate": {
+                                            "enum": [
+                                                "rawHtml",
+                                                "collection"
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "name": "attachments",
+                                        "spec": {
+                                            "name": "value",
+                                            "spec": [
+                                                {
+                                                    "name": "filename",
+                                                    "type": "filename",
+                                                    "label": "File name",
+                                                    "required": true,
+                                                    "semantic": "file:name"
+                                                },
+                                                {
+                                                    "name": "data",
+                                                    "type": "buffer",
+                                                    "label": "Data",
+                                                    "required": true,
+                                                    "semantic": "file:data"
+                                                }
+                                            ],
+                                            "type": "collection",
+                                            "label": "Attachment"
+                                        },
+                                        "type": "array",
+                                        "label": "Attachments"
+                                    },
+                                    {
+                                        "name": "from",
+                                        "type": "select",
+                                        "label": "From"
+                                    },
+                                    {
+                                        "name": "cc",
+                                        "spec": {
+                                            "name": "value",
+                                            "type": "email",
+                                            "label": "Recipient email address"
+                                        },
+                                        "type": "array",
+                                        "label": "CC recipients"
+                                    },
+                                    {
+                                        "name": "bcc",
+                                        "spec": {
+                                            "name": "value",
+                                            "type": "email",
+                                            "label": "Recipient email address"
+                                        },
+                                        "type": "array",
+                                        "label": "BCC recipients"
+                                    },
+                                    {
+                                        "name": "emailHeaders",
+                                        "spec": {
+                                            "name": "value",
+                                            "spec": [
+                                                {
+                                                    "name": "key",
+                                                    "type": "text",
+                                                    "label": "Key",
+                                                    "required": true
+                                                },
+                                                {
+                                                    "name": "value",
+                                                    "type": "text",
+                                                    "label": "Value"
+                                                }
+                                            ],
+                                            "type": "collection",
+                                            "label": "Email header"
+                                        },
+                                        "type": "array",
+                                        "label": "Additional email headers"
+                                    },
+                                    {
+                                        "name": "content",
+                                        "type": "text",
+                                        "label": "Content"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "flow": [
+                        {
+                            "id": 40,
+                            "module": "builtin:BasicFeeder",
+                            "version": 1,
+                            "parameters": {},
+                            "filter": null,
+                            "mapper": {
+                                "array": "{{9.array}}"
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 2387,
+                                    "y": -203
+                                },
+                                "setupValidation": {
+                                    "result": {
+                                        "valid": true,
+                                        "fields": []
+                                    },
+                                    "version": 1,
+                                    "configuration": "9d20b76f2513f5ea"
+                                },
+                                "restore": {
+                                    "expect": {
+                                        "array": {
+                                            "mode": "edit"
+                                        }
+                                    }
+                                },
+                                "expect": [
+                                    {
+                                        "mode": "edit",
+                                        "name": "array",
+                                        "spec": [],
+                                        "type": "array",
+                                        "label": "Array"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": 13,
+                            "module": "util:SetVariable2",
+                            "version": 1,
+                            "parameters": {},
+                            "mapper": {
+                                "name": "article_key",
+                                "value": "{{lower(trim(40.url))}}"
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 2654,
+                                    "y": -403
+                                },
+                                "setupValidation": {
+                                    "result": {
+                                        "valid": true,
+                                        "fields": []
+                                    },
+                                    "version": 1,
+                                    "configuration": "d4ac29a648095ece"
+                                },
+                                "restore": {},
+                                "expect": [
+                                    {
+                                        "name": "name",
+                                        "type": "text",
+                                        "label": "Variable name",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "value",
+                                        "type": "any",
+                                        "label": "Variable value"
+                                    }
+                                ],
+                                "interface": [
+                                    {
+                                        "name": "article_key",
+                                        "type": "any",
+                                        "label": "article_key"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": 14,
+                            "module": "airtable:ActionSearchRecords",
+                            "version": 3,
+                            "parameters": {
+                                "__IMTCONN__": 13689682
+                            },
+                            "filter": null,
+                            "mapper": {
+                                "base": "appyKHLF0CHK5o8wt",
+                                "table": "tblSn0ALatDKsN7Qn",
+                                "formula": "{Article Key} = \"{{13.article_key}}\"",
+                                "maxRecords": "1",
+                                "useColumnId": false,
+                                "formulaField": "formula"
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 2999,
+                                    "y": -423
+                                },
+                                "setupValidation": {
+                                    "result": {
+                                        "valid": true,
+                                        "fields": []
+                                    },
+                                    "version": 1,
+                                    "configuration": "2630d7cba0eacb5a"
+                                },
+                                "restore": {
+                                    "expect": {
+                                        "base": {
+                                            "mode": "chose",
+                                            "label": "Strategic Intelligence"
+                                        },
+                                        "sort": {
+                                            "mode": "chose"
+                                        },
+                                        "view": {
+                                            "mode": "chose",
+                                            "label": "Empty"
+                                        },
+                                        "table": {
+                                            "mode": "chose",
+                                            "label": "Articles"
+                                        },
+                                        "fields": {
+                                            "mode": "chose"
+                                        },
+                                        "useColumnId": {
+                                            "mode": "chose"
+                                        },
+                                        "formulaField": {
+                                            "mode": "chose",
+                                            "label": "Airtable formula"
+                                        }
+                                    },
+                                    "parameters": {
+                                        "__IMTCONN__": {
+                                            "data": {
+                                                "scoped": "true",
+                                                "connection": "airtable3"
+                                            },
+                                            "label": "You's Airtable OAuth connection"
+                                        }
+                                    }
+                                },
+                                "parameters": [
+                                    {
+                                        "name": "__IMTCONN__",
+                                        "type": "account:airtable3,airtable2",
+                                        "label": "Connection",
+                                        "required": true
+                                    }
+                                ],
+                                "expect": [
+                                    {
+                                        "name": "base",
+                                        "type": "select",
+                                        "label": "Base",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "useColumnId",
+                                        "type": "boolean",
+                                        "label": "Use column ID",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "table",
+                                        "type": "select",
+                                        "label": "Table",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "maxRecords",
+                                        "type": "integer",
+                                        "label": "Limit"
+                                    },
+                                    {
+                                        "name": "sort",
+                                        "spec": [
+                                            {
+                                                "name": "field",
+                                                "type": "select",
+                                                "label": "Field",
+                                                "dynamic": true,
+                                                "options": []
+                                            },
+                                            {
+                                                "name": "direction",
+                                                "type": "select",
+                                                "label": "Direction",
+                                                "options": [
+                                                    {
+                                                        "label": "Descending",
+                                                        "value": "desc"
+                                                    },
+                                                    {
+                                                        "label": "Ascending",
+                                                        "value": "asc"
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                        "type": "array",
+                                        "label": "Sort"
+                                    },
+                                    {
+                                        "name": "view",
+                                        "type": "select",
+                                        "label": "View"
+                                    },
+                                    {
+                                        "name": "fields",
+                                        "type": "select",
+                                        "label": "Output fields",
+                                        "multiple": true
+                                    },
+                                    {
+                                        "name": "formulaField",
+                                        "type": "select",
+                                        "label": "Filter type",
+                                        "validate": {
+                                            "enum": [
+                                                "formula",
+                                                "simpleFilter"
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "name": "formula",
+                                        "type": "text",
+                                        "label": "Formula"
+                                    }
+                                ],
+                                "interface": [
+                                    {
+                                        "name": "__IMTLENGTH__",
+                                        "type": "uinteger",
+                                        "label": "Total number of bundles"
+                                    },
+                                    {
+                                        "name": "__IMTINDEX__",
+                                        "type": "uinteger",
+                                        "label": "Bundle order position"
+                                    },
+                                    {
+                                        "name": "id",
+                                        "type": "text",
+                                        "label": "ID"
+                                    },
+                                    {
+                                        "name": "createdTime",
+                                        "type": "date",
+                                        "label": "Created time"
+                                    },
+                                    {
+                                        "name": "Article Title",
+                                        "type": "text",
+                                        "label": "Article Title"
+                                    },
+                                    {
+                                        "name": "URL",
+                                        "type": "text",
+                                        "label": "URL"
+                                    },
+                                    {
+                                        "name": "Source",
+                                        "type": "text",
+                                        "label": "Source"
+                                    },
+                                    {
+                                        "name": "Published Date",
+                                        "time": false,
+                                        "type": "date",
+                                        "label": "Published Date"
+                                    },
+                                    {
+                                        "name": "Description",
+                                        "type": "text",
+                                        "label": "Description",
+                                        "multiline": true
+                                    },
+                                    {
+                                        "name": "Assigned Topic",
+                                        "spec": {
+                                            "type": "text",
+                                            "label": "Record ID"
+                                        },
+                                        "type": "array",
+                                        "label": "Assigned Topic"
+                                    },
+                                    {
+                                        "name": "Relevance",
+                                        "type": "number",
+                                        "label": "Relevance"
+                                    },
+                                    {
+                                        "name": "Article Key",
+                                        "type": "text",
+                                        "label": "Article Key"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": 15,
+                            "module": "airtable:ActionCreateRecord",
+                            "version": 3,
+                            "parameters": {
+                                "__IMTCONN__": 13689682
+                            },
+                            "filter": {
+                                "name": "Article does not exist",
+                                "conditions": [
+                                    [
+                                        {
+                                            "a": "{{14.`__IMTLENGTH__`}}",
+                                            "b": "0",
+                                            "o": "number:equal"
+                                        }
+                                    ]
+                                ]
+                            },
+                            "mapper": {
+                                "base": "appyKHLF0CHK5o8wt",
+                                "table": "tblSn0ALatDKsN7Qn",
+                                "record": {
+                                    "fld7HRvawIPFRmVv8": "{{40.url}}",
+                                    "fldMdpJ8BncVCB4RT": "{{40.title}}",
+                                    "fldPtl8X3S4TEhzUd": "{{40.description}}",
+                                    "fldVXAR5m69gJEQhj": "{{40.dateCreated}}",
+                                    "fldsoOCVTv52tkRf6": "{{lower(trim(40.url))}}",
+                                    "fldxNkcemQGizKR0M": "{{if(contains(lower(13.article_key); \"infoq.com\"); \"InfoQ\"; if(contains(lower(13.article_key); \"medium.com\"); \"Medium\"; \"Other\"))}}"
+                                },
+                                "typecast": false,
+                                "useColumnId": false
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 3313,
+                                    "y": -420
+                                },
+                                "setupValidation": {
+                                    "result": {
+                                        "valid": true,
+                                        "fields": []
+                                    },
+                                    "version": 1,
+                                    "configuration": "c80ab4170086db68"
+                                },
+                                "restore": {
+                                    "expect": {
+                                        "base": {
+                                            "label": "Strategic Intelligence"
+                                        },
+                                        "table": {
+                                            "label": "Articles",
+                                            "nested": [
+                                                {
+                                                    "name": "record",
+                                                    "spec": [
+                                                        {
+                                                            "name": "fldMdpJ8BncVCB4RT",
+                                                            "type": "text",
+                                                            "label": "Article Title"
+                                                        },
+                                                        {
+                                                            "name": "fld7HRvawIPFRmVv8",
+                                                            "type": "text",
+                                                            "label": "URL"
+                                                        },
+                                                        {
+                                                            "mode": "edit",
+                                                            "name": "fldxNkcemQGizKR0M",
+                                                            "type": "select",
+                                                            "label": "Source",
+                                                            "dynamic": true,
+                                                            "options": [
+                                                                {
+                                                                    "label": "InfoQ",
+                                                                    "value": "InfoQ"
+                                                                },
+                                                                {
+                                                                    "label": "Medium",
+                                                                    "value": "Medium"
+                                                                },
+                                                                {
+                                                                    "label": "Other",
+                                                                    "value": "Other"
+                                                                }
+                                                            ],
+                                                            "validate": false
+                                                        },
+                                                        {
+                                                            "name": "fldVXAR5m69gJEQhj",
+                                                            "time": false,
+                                                            "type": "date",
+                                                            "label": "Published Date"
+                                                        },
+                                                        {
+                                                            "name": "fldPtl8X3S4TEhzUd",
+                                                            "type": "text",
+                                                            "label": "Description",
+                                                            "multiline": true
+                                                        },
+                                                        {
+                                                            "name": "fldx7VlBf1Vby1DUt",
+                                                            "spec": {
+                                                                "type": "text",
+                                                                "label": "Record ID"
+                                                            },
+                                                            "type": "array",
+                                                            "label": "Assigned Topic"
+                                                        },
+                                                        {
+                                                            "name": "fld26l5RSEDNdiQIC",
+                                                            "type": "number",
+                                                            "label": "Relevance"
+                                                        },
+                                                        {
+                                                            "name": "fldsoOCVTv52tkRf6",
+                                                            "type": "text",
+                                                            "label": "Article Key"
+                                                        }
+                                                    ],
+                                                    "type": "collection",
+                                                    "label": "Record"
+                                                }
+                                            ]
+                                        },
+                                        "record": {
+                                            "nested": {
+                                                "fldx7VlBf1Vby1DUt": {
+                                                    "mode": "chose"
+                                                },
+                                                "fldxNkcemQGizKR0M": {
+                                                    "mode": "edit"
+                                                }
+                                            }
+                                        },
+                                        "typecast": {
+                                            "mode": "chose"
+                                        },
+                                        "useColumnId": {
+                                            "mode": "chose"
+                                        }
+                                    },
+                                    "parameters": {
+                                        "__IMTCONN__": {
+                                            "data": {
+                                                "scoped": "true",
+                                                "connection": "airtable3"
+                                            },
+                                            "label": "You's Airtable OAuth connection"
+                                        }
+                                    }
+                                },
+                                "parameters": [
+                                    {
+                                        "name": "__IMTCONN__",
+                                        "type": "account:airtable3,airtable2",
+                                        "label": "Connection",
+                                        "required": true
+                                    }
+                                ],
+                                "expect": [
+                                    {
+                                        "name": "base",
+                                        "type": "select",
+                                        "label": "Base",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "typecast",
+                                        "type": "boolean",
+                                        "label": "Smart links",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "useColumnId",
+                                        "type": "boolean",
+                                        "label": "Use column ID",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "table",
+                                        "type": "select",
+                                        "label": "Table",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "record",
+                                        "spec": [
+                                            {
+                                                "name": "fldMdpJ8BncVCB4RT",
+                                                "type": "text",
+                                                "label": "Article Title"
+                                            },
+                                            {
+                                                "name": "fld7HRvawIPFRmVv8",
+                                                "type": "text",
+                                                "label": "URL"
+                                            },
+                                            {
+                                                "mode": "edit",
+                                                "name": "fldxNkcemQGizKR0M",
+                                                "type": "select",
+                                                "label": "Source"
+                                            },
+                                            {
+                                                "name": "fldVXAR5m69gJEQhj",
+                                                "time": false,
+                                                "type": "date",
+                                                "label": "Published Date"
+                                            },
+                                            {
+                                                "name": "fldPtl8X3S4TEhzUd",
+                                                "type": "text",
+                                                "label": "Description"
+                                            },
+                                            {
+                                                "name": "fldx7VlBf1Vby1DUt",
+                                                "spec": {
+                                                    "name": "value",
+                                                    "type": "text",
+                                                    "label": "Record ID"
+                                                },
+                                                "type": "array",
+                                                "label": "Assigned Topic"
+                                            },
+                                            {
+                                                "name": "fld26l5RSEDNdiQIC",
+                                                "type": "number",
+                                                "label": "Relevance"
+                                            },
+                                            {
+                                                "name": "fldsoOCVTv52tkRf6",
+                                                "type": "text",
+                                                "label": "Article Key"
+                                            }
+                                        ],
+                                        "type": "collection",
+                                        "label": "Record"
+                                    }
+                                ],
+                                "interface": [
+                                    {
+                                        "name": "id",
+                                        "type": "text",
+                                        "label": "ID"
+                                    },
+                                    {
+                                        "name": "createdTime",
+                                        "type": "date",
+                                        "label": "Created time"
+                                    },
+                                    {
+                                        "name": "Article Title",
+                                        "type": "text",
+                                        "label": "Article Title"
+                                    },
+                                    {
+                                        "name": "URL",
+                                        "type": "text",
+                                        "label": "URL"
+                                    },
+                                    {
+                                        "name": "Source",
+                                        "type": "text",
+                                        "label": "Source"
+                                    },
+                                    {
+                                        "name": "Published Date",
+                                        "time": false,
+                                        "type": "date",
+                                        "label": "Published Date"
+                                    },
+                                    {
+                                        "name": "Description",
+                                        "type": "text",
+                                        "label": "Description",
+                                        "multiline": true
+                                    },
+                                    {
+                                        "name": "Assigned Topic",
+                                        "spec": {
+                                            "type": "text",
+                                            "label": "Record ID"
+                                        },
+                                        "type": "array",
+                                        "label": "Assigned Topic"
+                                    },
+                                    {
+                                        "name": "Relevance",
+                                        "type": "number",
+                                        "label": "Relevance"
+                                    },
+                                    {
+                                        "name": "Article Key",
+                                        "type": "text",
+                                        "label": "Article Key"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "metadata": {
+        "instant": false,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "eu1.make.com",
+        "notes": []
+    }
+}
